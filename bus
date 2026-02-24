@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luma Booth - Premium Photobooth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    line-height:1.6;
+}
+
+/* ===== HEADER ===== */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    position:fixed;
+    width:100%;
+    z-index:1000;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    transition:0.3s ease;
+}
+
+header.scrolled{
+    background:#000;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+header h1{
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:300;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#aaa;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+    background:
+    linear-gradient(to bottom,#000000b5,#000000b5),
+    url('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e') center/cover;
+}
+
+.hero h2{
+    font-size:60px;
+    font-weight:700;
+    letter-spacing:2px;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:18px;
+    opacity:0.85;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 28px;
+    background:white;
+    color:black;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#ddd;
+    transform:translateY(-3px);
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:100px 8%;
+    text-align:center;
+}
+
+section h2{
+    font-size:36px;
+    margin-bottom:40px;
+}
+
+/* ===== PACKAGES ===== */
+.packages{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#1a1a1a;
+    padding:35px 30px;
+    width:280px;
+    border-radius:15px;
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    background:#222;
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.card p{
+    opacity:0.7;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+/* ===== CONTACT ===== */
+form{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+}
+
+input{
+    padding:12px;
+    width:280px;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    padding:25px;
+    text-align:center;
+    background:#000;
+    opacity:0.7;
+    font-size:14px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+
+    header{
+        padding:15px 5%;
+    }
+
+    nav a{
+        margin-left:15px;
+        font-size:14px;
+    }
+
+    .hero h2{
+        font-size:36px;
+    }
+
+    section{
+        padding:80px 5%;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Luma Booth</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h2>Premium Photobooth Experience</h2>
+        <p>Luxury | Modern | Unforgettable Moments</p>
+        <a href="#packages" class="btn">View Packages</a>
+    </div>
+</section>
+
+<section id="packages">
+    <h2>Our Packages</h2>
+    <div class="packages">
+        <div class="card">
+            <h3>Basic</h3>
+            <p>2 Hours Coverage<br>Unlimited Shots<br>Soft Copy Photos</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+
+        <div class="card">
+            <h3>Premium</h3>
+            <p>4 Hours Coverage<br>Unlimited Prints<br>Backdrop Included</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+
+        <div class="card">
+            <h3>Luxury</h3>
+            <p>Full Event Coverage<br>Custom Layout<br>On-site Attendant</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Book Your Event</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="date" required>
+        <button class="btn">Send Inquiry</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 Luma Booth. All Rights Reserved.
+</footer>
+
+<script>
+window.addEventListener("scroll", function(){
+    const header = document.querySelector("header");
+    header.classList.toggle("scrolled", window.scrollY > 50);
+});
+</script>
+
+</body>
+</html>
